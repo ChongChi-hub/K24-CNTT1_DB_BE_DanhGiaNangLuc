@@ -33,15 +33,12 @@ public class Booking {
     @Column(nullable = false)
     private Integer quantity;
 
-    /** Tổng tiền phải trả (đồng), đã tính giảm giá nếu có. */
     @Column(name = "total_amount", nullable = false)
     private Long totalAmount;
 
-    /** CONFIRMED hoặc CANCELLED */
     @Column(nullable = false, length = 10)
     private String status;
 
-    /** Mã giao dịch do cổng thanh toán trả về. */
     @Column(name = "payment_ref", length = 50)
     private String paymentRef;
 

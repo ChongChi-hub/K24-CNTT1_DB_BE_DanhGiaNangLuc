@@ -31,7 +31,6 @@ public class Showtime {
     @Column(name = "start_time", nullable = false)
     private LocalDateTime startTime;
 
-    /** Giá một vé, đơn vị đồng. */
     @Column(nullable = false)
     private Long price;
 

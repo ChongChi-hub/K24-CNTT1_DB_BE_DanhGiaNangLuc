@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import vn.rikkei.cinemabox.common.PageResponse;
 
-/** API quản lý khách hàng. */
 @RestController
 @RequestMapping("/api/customers")
 public class CustomerController {
@@ -23,20 +22,17 @@ public class CustomerController {
         this.customerService = customerService;
     }
 
-    /** POST /api/customers */
     @PostMapping
     public ResponseEntity<CustomerResponse> create(@Valid @RequestBody CreateCustomerRequest req) {
         CustomerResponse created = customerService.create(req);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    /** GET /api/customers/{id} */
     @GetMapping("/{id}")
     public CustomerResponse getById(@PathVariable Long id) {
         return customerService.getById(id);
     }
 
-    /** GET /api/customers?page=0&size=6&memberLevel=GOLD */
     @GetMapping
     public PageResponse<CustomerResponse> list(
             @RequestParam(defaultValue = "0") int page,
